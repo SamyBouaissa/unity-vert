@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact et devis gratuit | Unity Vert, paysagiste</title>
+  <meta name="description" content="Contactez Unity Vert pour un devis gratuit : entretien de jardin, aménagement paysager, taille de haies, élagage. Réponse rapide par téléphone ou par email.">
+  <link rel="canonical" href="/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Unity Vert">
+  <meta property="og:title" content="Contacter Unity Vert, devis gratuit">
+  <meta property="og:description" content="Entretien de jardin, aménagement paysager, taille de haies, élagage. Devis gratuit.">
+  <meta property="og:url" content="/">
+  <meta property="og:image" content="/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#123515">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json" id="ld-json">{}</script>
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+<div data-include="header"></div>
+<main id="contenu">
+  <section class="page-head">
+    <div class="wrap">
+      <h1 data-edit="contact.titre"></h1>
+      <div class="lead prose" data-edit="contact.intro"></div>
+    </div>
+  </section>
+  <section class="section section-tight">
+    <div class="wrap contact-grid">
+      <form class="form" id="contact-form" novalidate>
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="from_name" value="Site Unity Vert">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row">
+          <label>Nom et prénom <span class="req" aria-hidden="true">*</span>
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>Téléphone <span class="req" aria-hidden="true">*</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required>
+          </label>
+        </div>
+        <div class="row">
+          <label>Email <span class="req" aria-hidden="true">*</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label>Ville ou code postal
+            <input type="text" name="ville" autocomplete="address-level2">
+          </label>
+        </div>
+        <label>Prestation souhaitée
+          <select name="prestation">
+            <option>Entretien de jardin</option>
+            <option>Taille de haies ou d'arbustes</option>
+            <option>Pose de gazon, engazonnement</option>
+            <option>Création ou aménagement de jardin</option>
+            <option>Élagage</option>
+            <option>Pose de clôture</option>
+            <option>Autre</option>
+          </select>
+        </label>
+        <label>Votre message <span class="req" aria-hidden="true">*</span>
+          <textarea name="message" rows="6" required placeholder="Surface, type de travaux, délai souhaité..."></textarea>
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consentement" value="oui" required>
+          <span>J'accepte que mes informations servent uniquement à répondre à ma demande. <a href="/mentions-legales#donnees">En savoir plus</a></span>
+        </label>
+        <button class="btn" type="submit">Envoyer ma demande</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <div class="form-success" hidden>
+          <svg aria-hidden="true"><use href="/img/icons.svg#check"/></svg>
+          <p data-edit="contact.merci"></p>
+        </div>
+      </form>
+
+      <aside class="contact-card">
+        <h2>Nous joindre</h2>
+        <ul>
+          <li><svg aria-hidden="true"><use href="/img/icons.svg#phone"/></svg><div><small>Téléphone</small><a data-href="tel:site.telephone" data-edit="site.telephone"></a></div></li>
+          <li><svg aria-hidden="true"><use href="/img/icons.svg#mail"/></svg><div><small>Email</small><a data-href="mailto:site.email" data-edit="site.email"></a></div></li>
+          <li><svg aria-hidden="true"><use href="/img/icons.svg#pin"/></svg><div><small>Zone d'intervention</small><span data-edit="site.zone"></span></div></li>
+          <li data-show-if="site.horaires"><svg aria-hidden="true"><use href="/img/icons.svg#clock"/></svg><div><small>Horaires</small><span data-edit="site.horaires"></span></div></li>
+        </ul>
+        <a class="btn btn-block" data-href="tel:site.telephone"><svg aria-hidden="true"><use href="/img/icons.svg#phone"/></svg>Appeler maintenant</a>
+      </aside>
+    </div>
+  </section>
+</main>
+<div data-include="footer"></div>
+</body>
+</html>

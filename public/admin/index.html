@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Modifier le site | Unity Vert</title>
+  <meta name="theme-color" content="#123515">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <!-- Connexion -->
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <img src="/img/logo.webp" alt="" width="72" height="72">
+      <h1>Modifier le site</h1>
+      <p>Entrez votre mot de passe pour modifier les textes et les photos d'Unity Vert.</p>
+      <label for="password">Mot de passe</label>
+      <div class="pw">
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button type="button" class="pw-toggle" aria-label="Afficher le mot de passe">Afficher</button>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Se connecter</button>
+      <p class="login-error" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Éditeur -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="topbar-title">
+        <img src="/img/logo.webp" alt="" width="32" height="32">
+        <strong>Modifier le site</strong>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">Voir le site</a>
+        <button class="btn btn-ghost" id="logout" type="button">Déconnexion</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" aria-label="Pages du site"></nav>
+
+    <div class="mode-switch" role="tablist" aria-label="Affichage">
+      <button type="button" role="tab" aria-selected="true" data-mode="edit">Modifier</button>
+      <button type="button" role="tab" aria-selected="false" data-mode="preview">Aperçu</button>
+    </div>
+
+    <div class="workspace" data-mode="edit">
+      <section class="panel" id="panel" aria-live="polite"></section>
+
+      <section class="preview">
+        <div class="preview-bar">
+          <span>Aperçu <small>(rien n'est en ligne tant que vous n'avez pas enregistré)</small></span>
+          <div class="device-switch">
+            <button type="button" data-device="phone" aria-pressed="false">Téléphone</button>
+            <button type="button" data-device="desktop" aria-pressed="true">Ordinateur</button>
+          </div>
+        </div>
+        <div class="preview-frame" data-device="desktop">
+          <iframe id="preview" title="Aperçu de la page"></iframe>
+        </div>
+      </section>
+    </div>
+
+    <footer class="savebar" id="savebar">
+      <span class="save-status" id="save-status">Aucune modification</span>
+      <div class="save-actions">
+        <button class="btn btn-ghost" id="undo" type="button" hidden>Annuler la dernière sauvegarde</button>
+        <button class="btn btn-ghost" id="discard" type="button" hidden>Abandonner</button>
+        <button class="btn btn-primary" id="save" type="button" disabled>Enregistrer</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

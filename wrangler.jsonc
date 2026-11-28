@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "unity-vert",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Les images, le CSS et le JS sont servis directement (gratuit, illimité) ; le Worker ne tourne que pour les pages et l'API
+    "run_worker_first": ["/*", "!/img/*", "!/css/*", "!/js/*", "!/favicon.png", "!/apple-touch-icon.png"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "unity-vert",
+      // Remplacer par l'id donné par : npx wrangler d1 create unity-vert
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "vars": {
+    // Clé Web3Forms liée à l'adresse qui reçoit les messages du formulaire (https://web3forms.com)
+    "WEB3FORMS_KEY": "A_REMPLACER",
+    // Adresse publique du site, sans / final (sert au référencement). Vide = adresse de la requête
+    "SITE_URL": ""
+  },
+  "observability": { "enabled": true }
+  // Secret à définir une fois : npx wrangler secret put ADMIN_PASSWORD
+}
